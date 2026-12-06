@@ -11,6 +11,7 @@ The paper says the elastic net keeps correlated features together, while the las
 ## Files
 
 - `ECS171FinalCode_Airbnb_Elastic_Net.ipynb`: all the code (cleaning, EDA, features, training, tuning, evaluation, experiments, prediction and the web demo)
+- `requirements.txt`: Python packages
 - `figures/`: every chart made by the notebook
 - `results/`: every result table made by the notebook (CSV and JSON)
 
@@ -33,55 +34,36 @@ jupyter notebook ECS171FinalCode_Airbnb_Elastic_Net.ipynb
 ```
 Then run all cells.
 
-## Notebook sections
+## Pipeline
 
-1. Setup
-2. Download the data
-3. Clean the data
-4. Explore the data (EDA)
-5. Build features
-6. Train and tune the models (10-fold cross-validation)
-7. Evaluate and compare the models
-8. Paper simulations (grouping effect and rescaling)
-9. Small-sample comparison
-10. Stability experiment
-11. Predict a price
-12. Save results
-13. Web demo
+| Step | Notebook section | What it does |
+|---|---|---|
+| 1. Data | 2 | Downloads listings for four cities |
+| 2. Cleaning | 3 | Parses prices, removes extreme prices, fills missing values, parses bathrooms and amenities |
+| 3. EDA and visualization | 4 | Price distributions, room types, neighborhoods, correlations, amenity bundles |
+| 4. Feature engineering | 5 | Log transforms, one-hot encoding, 80/20 split, standardization (152 NYC features) |
+| 5. Training and tuning | 6 | Lasso, ridge and elastic net with 10-fold cross-validation |
+| 6. Evaluation | 7 | Test RMSE, R², error in dollars, top price drivers |
+| 7. Paper simulations | 8 | Grouping effect and rescaling |
+| 8. Experiments | 9 and 10 | Small-sample comparison and stability experiment |
+| 9. Inference | 11 | Predicts a price for a new listing |
+| 10. Web demo | 13 | Gradio app (predict a price, compare lasso and elastic net) |
 
 ## Main results (NYC)
 
-| | |
-|---|---|
-| Listings (all four cities) | 93,505 raw, 71,908 after cleaning |
-| NYC listings and features | 19,088 listings, 152 features |
-| Test RMSE (log price) | 0.414 for lasso, elastic net and ridge |
-| Test R² | 0.735 for all three |
-| Features kept (lasso and elastic net) | 142 of 152 |
-| Top price drivers | minimum nights (−), number of amenities (+), shared bathroom (−), private room (−), guests (+) |
-
-With all the NYC data, the three models tie. Cross-validation picks a very small penalty, so the elastic net's grouping effect barely matters.
-
-With small samples, the elastic net keeps the correlated size features more often. In the fair stability test (both models keep exactly 20 features, 50 runs per size):
-
-| Training listings | Jaccard (lasso / elastic net) | Size features kept, of 4 (lasso / elastic net) | Test RMSE (lasso / elastic net) |
+| Model | Test RMSE (log $) | Test R² | Features kept |
 |---|---|---|---|
-| 100 | 0.239 / 0.255 | 2.16 / 2.30 | 0.535 / 0.542 |
-| 200 | 0.342 / 0.373 | 2.32 / 2.50 | 0.515 / 0.523 |
-| 500 | 0.462 / 0.491 | 2.26 / 2.46 | 0.502 / 0.510 |
-| 2,000 | 0.750 / 0.746 | 2.42 / 2.60 | 0.494 / 0.500 |
+| Lasso | 0.414 | 0.735 | 142 / 152 |
+| Elastic net | 0.414 | 0.735 | 142 / 152 |
+| Ridge | 0.414 | 0.735 | 152 / 152 |
 
-The elastic net picks slightly more similar features from run to run (up to 500 listings) and keeps more of the correlated size features, at a small cost in error.
-
-To reproduce: run the notebook. All settings (price range, 80/20 split with seed 42, 10-fold CV, penalty grids) are in the code, and every table is saved to `results/`.
+On the full data the three models tie, because cross-validation picks a very small penalty. On small samples, the elastic net keeps the correlated size features more often and picks slightly more stable features (see `results/stability_summary.csv` and the report).
 
 ## Scope and limitations
 
 - All models use New York City. The other three cities are used in the data cleaning and EDA.
-- Our original plan also included separate models for each city, tree-based models such as random forests, and 100 resamples per sample size. After the models tied on the full NYC data, we focused on the small-sample and stability experiments (50 resamples per size), since they test the paper's main claim most directly. Extending them to all four cities is future work.
-- Prices are listed prices from one day, not what guests actually paid.
-- Amenities are reported by hosts, so some may be missing.
-- Model weights show association, not cause.
+- Our original plan also included models for each city, tree-based models such as random forests, and 100 resamples per size. After the models tied on the full data, we focused on the small-sample and stability experiments (50 resamples per size), which test the paper's main claim most directly. The rest is future work.
+- Prices are listed prices from one day. Model weights show association, not cause.
 
 ## Web demo
 
