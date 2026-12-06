@@ -1,6 +1,6 @@
 # What Really Drives Airbnb Prices? Testing the Elastic Net on Pricing Data
 
-ECS 171 Final Project. Arnay Bisht, Saket Gupta, Kevin Zhen.
+ECS 171 Final Project: Arnay Bisht, Saket Gupta, Kevin Zhen.
 
 Paper: Zou, H. and Hastie, T. (2005). Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society: Series B, 67(2), 301-320.
 
