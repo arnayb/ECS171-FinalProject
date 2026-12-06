@@ -1,0 +1,9 @@
+n,model,jaccard,size_features_kept,test_rmse
+100,Elastic net,0.255,2.3,0.542
+100,Lasso,0.239,2.16,0.535
+200,Elastic net,0.373,2.5,0.523
+200,Lasso,0.342,2.32,0.515
+500,Elastic net,0.491,2.46,0.51
+500,Lasso,0.462,2.26,0.502
+2000,Elastic net,0.746,2.6,0.5
+2000,Lasso,0.75,2.42,0.494

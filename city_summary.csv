@@ -1,0 +1,5 @@
+city,listings,median_price,median_guests,median_amenities
+Austin,9782,226.0,4.0,46.0
+Chicago,7373,207.5,4.0,43.0
+Los Angeles,35665,208.77,4.0,40.0
+NYC,19088,179.5,2.0,30.0

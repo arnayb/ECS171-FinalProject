@@ -1,0 +1,9 @@
+sample,model,Guests kept (of 20),Bedrooms kept (of 20),Beds kept (of 20),Bathrooms kept (of 20),RMSE,R2
+100 listings,Lasso,18,9,7,9,0.526,0.572
+100 listings,Elastic net,17,13,10,11,0.554,0.525
+200 listings,Lasso,20,16,8,9,0.493,0.623
+200 listings,Elastic net,19,17,15,13,0.491,0.627
+500 listings,Lasso,20,13,4,11,0.486,0.635
+500 listings,Elastic net,20,20,10,14,0.453,0.683
+"2,000 listings",Lasso,20,19,2,14,0.48,0.644
+"2,000 listings",Elastic net,20,20,11,20,0.436,0.706

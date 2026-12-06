@@ -1,0 +1,6 @@
+,accommodates,bedrooms,beds,bathrooms,log_price
+accommodates,1.0,0.821,0.86,0.661,0.586
+bedrooms,0.821,1.0,0.799,0.723,0.508
+beds,0.86,0.799,1.0,0.628,0.489
+bathrooms,0.661,0.723,0.628,1.0,0.429
+log_price,0.586,0.508,0.489,0.429,1.0

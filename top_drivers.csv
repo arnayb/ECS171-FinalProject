@@ -1,0 +1,21 @@
+feature,weight
+minimum nights,-0.359
+number of amenities,0.153
+shared bathroom,-0.125
+room: Private room,-0.112
+guests,0.111
+area: Midtown,0.087
+bedrooms,0.081
+amenity: dishwasher,0.064
+amenity: microwave,-0.061
+area: Chelsea,0.052
+area: Upper East Side,0.052
+area: Hell's Kitchen,0.05
+has_reviews,-0.05
+amenity: hot water,-0.048
+area: West Village,0.047
+area: Lower East Side,0.047
+amenity: hair dryer,0.047
+days available,0.045
+area: East Village,0.043
+area: Williamsburg,0.043

@@ -1,0 +1,4 @@
+model,test RMSE (log $),test R2,test MAE ($),features kept
+Lasso,0.414,0.735,84.731,142
+Elastic net,0.414,0.735,84.732,142
+Ridge,0.414,0.735,84.737,152
